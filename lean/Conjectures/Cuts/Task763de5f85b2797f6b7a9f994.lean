@@ -53,6 +53,9 @@ theorem Conjectures.Cuts.Task763de5f85b2797f6b7a9f994 : (have x1 : ℕ → Prop 
       by simpa only [eq] using hq⟩
   · rintro (h | ⟨a, b, hab, ha, hb⟩)
     · have hthree : Nat.Prime 3 ∧ (3 + 2 : ℕ).primeFactorsList.length ≤ 2 := by
+        have h5 : Nat.Prime 5 := by decide
+        change Nat.Prime 3 ∧ (5 : ℕ).primeFactorsList.length ≤ 2
+        rw [Nat.primeFactorsList_prime h5]
         decide
       exact ⟨3, 6 * n + 1, hthree, h, by omega⟩
     · exact ⟨6 * a + 5, 6 * b + 5, ha, hb, by omega⟩
